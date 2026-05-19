@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Đào Minh Tâm — Senior Marketing Executive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--teal: #0F6E56;
+--teal-light: #E1F5EE;
+--teal-mid: #1D9E75;
+--gold: #BA7517;
+--gold-light: #FAEEDA;
+--navy: #1a2744;
+--text: #1e1e1e;
+--muted: #6b7280;
+--bg: #fafaf8;
+--white: #ffffff;
+--border: rgba(15,110,86,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: 'DM Sans', sans-serif;
+background: var(--bg);
+color: var(--text);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+background: rgba(250,250,248,0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--border);
+padding: 0 2.5rem;
+display: flex; align-items: center; justify-content: space-between;
+height: 60px;
+}
+.nav-logo {
+font-family: 'Playfair Display', serif;
+font-size: 1.1rem;
+color: var(--teal);
+letter-spacing: 0.02em;
+}
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+text-decoration: none;
+font-size: 0.82rem;
+font-weight: 500;
+color: var(--muted);
+letter-spacing: 0.08em;
+text-transform: uppercase;
+transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--teal); }
+
+/* HERO */
+.hero {
+min-height: 100vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+align-items: center;
+padding: 80px 5rem 4rem;
+gap: 4rem;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: '';
+position: absolute;
+top: -100px; right: -200px;
+width: 700px; height: 700px;
+background: radial-gradient(circle, #E1F5EE 0%, transparent 70%);
+pointer-events: none;
+}
+.hero-eyebrow {
+font-size: 0.78rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(--teal-mid);
+font-weight: 500;
+margin-bottom: 1rem;
+display: flex; align-items: center; gap: 0.75rem;
+}
+.hero-eyebrow::before {
+content: '';
+display: inline-block;
+width: 2rem; height: 1.5px;
+background: var(--teal-mid);
+}
+.hero h1 {
+font-family: 'Playfair Display', serif;
+font-size: clamp(2.8rem, 5vw, 4.2rem);
+line-height: 1.1;
+color: var(--navy);
+margin-bottom: 0.5rem;
+}
+.hero h1 em {
+font-style: italic;
+color: var(--teal);
+}
+.hero-sub {
+font-size: 1rem;
+color: var(--muted);
+max-width: 420px;
+margin: 1.5rem 0 2.5rem;
+line-height: 1.75;
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+.tag {
+font-size: 0.75rem;
+font-weight: 500;
+padding: 0.35rem 0.9rem;
+border-radius: 999px;
+border: 1px solid var(--border);
+color: var(--teal);
+background: var(--teal-light);
+letter-spacing: 0.03em;
+}
+.hero-cta {
+display: inline-flex; align-items: center; gap: 0.75rem;
+background: var(--teal);
+color: white;
+text-decoration: none;
+font-size: 0.9rem;
+font-weight: 500;
+padding: 0.85rem 2rem;
+border-radius: 999px;
+transition: background 0.2s, transform 0.15s;
+}
+.hero-cta:hover { background: var(--teal-mid); transform: translateY(-1px); }
+
+.hero-right {
+position: relative;
+display: flex; flex-direction: column; gap: 1rem;
+}
+.hero-photo-wrap {
+position: relative;
+width: 340px; height: 420px;
+margin: 0 auto;
+}
+.hero-photo-bg {
+position: absolute;
+inset: 20px -20px -20px 20px;
+background: var(--teal-light);
+border-radius: 2rem;
+}
+.hero-photo {
+position: relative;
+width: 100%; height: 100%;
+object-fit: cover;
+border-radius: 2rem;
+border: 3px solid white;
+box-shadow: 0 20px 60px rgba(15,110,86,0.15);
+}
+.hero-stat {
+position: absolute;
+background: white;
+border: 1px solid var(--border);
+border-radius: 1rem;
+padding: 0.75rem 1.25rem;
+box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+.hero-stat-num {
+font-family: 'Playfair Display', serif;
+font-size: 1.6rem;
+color: var(--teal);
+line-height: 1;
+}
+.hero-stat-label {
+font-size: 0.7rem;
+color: var(--muted);
+font-weight: 500;
+text-transform: uppercase;
+letter-spacing: 0.06em;
+margin-top: 0.2rem;
+}
+.stat-1 { bottom: 40px; left: -30px; }
+.stat-2 { top: 20px; right: -10px; }
+
+/* SECTION BASE */
+section { padding: 6rem 5rem; }
+.section-label {
+font-size: 0.75rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--teal-mid);
+font-weight: 500;
+margin-bottom: 0.75rem;
+}
+.section-title {
+font-family: 'Playfair Display', serif;
+font-size: clamp(2rem, 3vw, 2.8rem);
+color: var(--navy);
+margin-bottom: 3rem;
+}
+.section-title em { font-style: italic; color: var(--teal); }
+
+/* ABOUT */
+#about { background: var(--white); }
+.about-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 5rem;
+align-items: center;
+}
+.about-quote {
+font-family: 'Playfair Display', serif;
+font-style: italic;
+font-size: 1.35rem;
+color: var(--teal);
+border-left: 3px solid var(--teal-mid);
+padding-left: 1.5rem;
+margin-bottom: 2rem;
+line-height: 1.6;
+}
+.about-text { color: var(--muted); line-height: 1.9; font-size: 0.97rem; }
+.about-stats {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem;
+margin-top: 2.5rem;
+}
+.about-stat-card {
+background: var(--teal-light);
+border-radius: 1rem;
+padding: 1.25rem 1.5rem;
+}
+.about-stat-card .num {
+font-family: 'Playfair Display', serif;
+font-size: 2rem;
+color: var(--teal);
+line-height: 1;
+}
+.about-stat-card .lbl {
+font-size: 0.78rem;
+color: var(--teal);
+font-weight: 500;
+margin-top: 0.3rem;
+opacity: 0.75;
+}
+
+/* EDUCATION */
+#education { background: var(--bg); }
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.edu-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 1.25rem;
+padding: 2rem;
+position: relative;
+overflow: hidden;
+}
+.edu-card::before {
+content: '';
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 4px;
+background: var(--teal);
+}
+.edu-year {
+font-size: 0.75rem;
+font-weight: 500;
+color: var(--teal-mid);
+letter-spacing: 0.1em;
+text-transform: uppercase;
+margin-bottom: 0.5rem;
+}
+.edu-degree {
+font-family: 'Playfair Display', serif;
+font-size: 1.15rem;
+color: var(--navy);
+margin-bottom: 0.75rem;
+line-height: 1.4;
+}
+.edu-detail { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+.edu-gpa {
+display: inline-block;
+margin-top: 1rem;
+background: var(--teal-light);
+color: var(--teal);
+font-size: 0.78rem;
+font-weight: 500;
+padding: 0.3rem 0.85rem;
+border-radius: 999px;
+}
+.cert-list { list-style: none; margin-top: 0.75rem; }
+.cert-list li {
+font-size: 0.85rem;
+color: var(--muted);
+padding: 0.3rem 0;
+border-bottom: 1px solid var(--border);
+display: flex; align-items: center; gap: 0.5rem;
+}
+.cert-list li::before { content: '↗'; color: var(--teal); font-size: 0.75rem; }
+
+/* EXPERIENCE */
+#experience { background: var(--white); }
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+content: '';
+position: absolute;
+left: 0; top: 8px; bottom: 8px;
+width: 1px;
+background: var(--border);
+}
+.timeline-item { position: relative; padding: 0 0 3rem 2rem; }
+.timeline-item::before {
+content: '';
+position: absolute;
+left: -2.5rem; top: 8px;
+width: 10px; height: 10px;
+border-radius: 50%;
+background: var(--teal);
+border: 2px solid white;
+box-shadow: 0 0 0 3px var(--teal-light);
+}
+.timeline-period {
+font-size: 0.75rem;
+font-weight: 500;
+color: var(--teal-mid);
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: 0.3rem;
+}
+.timeline-role {
+font-family: 'Playfair Display', serif;
+font-size: 1.25rem;
+color: var(--navy);
+margin-bottom: 0.25rem;
+}
+.timeline-company {
+font-size: 0.85rem;
+color: var(--gold);
+font-weight: 500;
+margin-bottom: 0.75rem;
+}
+.timeline-desc { font-size: 0.88rem; color: var(--muted); max-width: 560px; line-height: 1.8; }
+
+/* SKILLS */
+#skills { background: var(--bg); }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.skill-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 1.25rem;
+padding: 1.75rem;
+transition: box-shadow 0.2s, transform 0.2s;
+}
+.skill-card:hover { box-shadow: 0 12px 40px rgba(15,110,86,0.1); transform: translateY(-2px); }
+.skill-icon {
+width: 44px; height: 44px;
+background: var(--teal-light);
+border-radius: 0.75rem;
+display: flex; align-items: center; justify-content: center;
+font-size: 1.3rem;
+margin-bottom: 1rem;
+}
+.skill-name {
+font-weight: 500;
+font-size: 0.95rem;
+color: var(--navy);
+margin-bottom: 0.5rem;
+}
+.skill-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+/* CAMPAIGNS */
+#campaigns { background: var(--white); }
+.campaign-hero {
+background: var(--navy);
+border-radius: 1.5rem;
+padding: 3rem;
+color: white;
+margin-bottom: 2rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 3rem;
+align-items: center;
+position: relative;
+overflow: hidden;
+}
+.campaign-hero::after {
+content: '';
+position: absolute;
+right: -80px; top: -80px;
+width: 300px; height: 300px;
+background: radial-gradient(circle, rgba(29,158,117,0.3) 0%, transparent 70%);
+}
+.campaign-tag {
+display: inline-block;
+background: rgba(29,158,117,0.25);
+color: #5DCAA5;
+font-size: 0.72rem;
+font-weight: 500;
+padding: 0.3rem 0.85rem;
+border-radius: 999px;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-bottom: 1rem;
+}
+.campaign-hero h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.7rem;
+line-height: 1.3;
+margin-bottom: 1rem;
+}
+.campaign-hero p { font-size: 0.88rem; opacity: 0.75; line-height: 1.75; }
+.campaign-metrics { display: flex; flex-direction: column; gap: 1rem; }
+.metric {
+background: rgba(255,255,255,0.07);
+border: 1px solid rgba(255,255,255,0.1);
+border-radius: 0.85rem;
+padding: 1rem 1.25rem;
+}
+.metric-val {
+font-family: 'Playfair Display', serif;
+font-size: 1.8rem;
+color: #5DCAA5;
+line-height: 1;
+}
+.metric-lbl { font-size: 0.75rem; opacity: 0.6; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.campaign-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.camp-card {
+background: var(--teal-light);
+border-radius: 1.25rem;
+padding: 1.5rem;
+}
+.camp-card-period { font-size: 0.72rem; color: var(--teal); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.camp-card-title { font-weight: 500; font-size: 0.92rem; color: var(--navy); line-height: 1.5; }
+
+/* PROJECTS */
+#projects { background: var(--bg); }
+.project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.project-card {
+background: white;
+border: 1px solid var(--border);
+border-radius: 1.25rem;
+padding: 2rem;
+}
+.project-badge {
+display: inline-block;
+background: var(--gold-light);
+color: var(--gold);
+font-size: 0.72rem;
+font-weight: 500;
+padding: 0.3rem 0.8rem;
+border-radius: 999px;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+margin-bottom: 1rem;
+}
+.project-card h3 {
+font-family: 'Playfair Display', serif;
+font-size: 1.2rem;
+color: var(--navy);
+margin-bottom: 0.5rem;
+}
+.project-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.25rem; }
+.project-results { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.result-chip {
+background: var(--teal-light);
+color: var(--teal);
+font-size: 0.75rem;
+font-weight: 500;
+padding: 0.3rem 0.75rem;
+border-radius: 999px;
+}
+
+/* CONTACT */
+#contact {
+background: var(--navy);
+color: white;
+text-align: center;
+padding: 6rem 5rem;
+}
+#contact .section-label { color: #5DCAA5; }
+#contact .section-title { color: white; margin-bottom: 1rem; }
+#contact .section-title em { color: #5DCAA5; }
+.contact-sub { color: rgba(255,255,255,0.6); font-size: 0.95rem; max-width: 480px; margin: 0 auto 3rem; line-height: 1.8; }
+.contact-items {
+display: flex;
+justify-content: center;
+gap: 2rem;
+flex-wrap: wrap;
+margin-bottom: 2.5rem;
+}
+.contact-item {
+display: flex; align-items: center; gap: 0.6rem;
+font-size: 0.9rem;
+color: rgba(255,255,255,0.75);
+}
+.contact-item strong { color: white; }
+.cta-email {
+display: inline-flex; align-items: center; gap: 0.75rem;
+background: var(--teal-mid);
+color: white;
+text-decoration: none;
+font-size: 0.9rem;
+font-weight: 500;
+padding: 0.9rem 2.2rem;
+border-radius: 999px;
+transition: background 0.2s;
+}
+.cta-email:hover { background: var(--teal); }
+
+/* ANIMATE */
+.fade-up {
+opacity: 0;
+transform: translateY(24px);
+transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+.hero, .about-grid { grid-template-columns: 1fr; }
+section { padding: 4rem 2rem; }
+nav { padding: 0 1.5rem; }
+.skills-grid { grid-template-columns: 1fr 1fr; }
+.campaign-cards, .project-grid { grid-template-columns: 1fr; }
+.campaign-hero { grid-template-columns: 1fr; }
+.edu-grid { grid-template-columns: 1fr; }
+.hero { padding: 80px 2rem 3rem; }
+.hero-photo-wrap { width: 260px; height: 320px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-logo">Jenny Dao</div>
+<div class="nav-links">
+<a href="#about">Giới thiệu</a>
+<a href="#experience">Kinh nghiệm</a>
+<a href="#campaigns">Campaigns</a>
+<a href="#skills">Kỹ năng</a>
+<a href="#contact">Liên hệ</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div>
+<div class="hero-eyebrow">Portfolio 2026</div>
+<h1>Đào Minh <em>Tâm</em></h1>
+<h1 style="font-size:clamp(1.2rem,2vw,1.6rem); font-family:'DM Sans',sans-serif; font-weight:300; color:var(--muted); margin-top:0.25rem;">Jenny Dao</h1>
+<p class="hero-sub">Senior Marketing Executive với 13 năm kinh nghiệm trong lĩnh vực FMCG, dược phẩm và thực phẩm chức năng. Chuyên gia trong việc xây dựng thương hiệu và thực thi chiến lược marketing đa kênh.</p>
+<div class="hero-tags">
+<span class="tag">Brand Marketing</span>
+<span class="tag">Digital Strategy</span>
+<span class="tag">Project Manager</span>
+<span class="tag">FMCG</span>
+<span class="tag">Pharma</span>
+</div>
+<a href="#contact" class="hero-cta">Liên hệ ngay →</a>
+</div>
+<div class="hero-right">
+<div class="hero-photo-wrap">
+<div class="hero-photo-bg"></div>
+<div class="hero-photo" style="background: linear-gradient(135deg, #0F6E56 0%, #1D9E75 50%, #5DCAA5 100%); display:flex; align-items:center; justify-content:center;">
+<span style="font-family:'Playfair Display',serif; font-size:5rem; color:rgba(255,255,255,0.3);">JD</span>
+</div>
+<div class="hero-stat stat-1">
+<div class="hero-stat-num">13+</div>
+<div class="hero-stat-label">Năm kinh nghiệm</div>
+</div>
+<div class="hero-stat stat-2">
+<div class="hero-stat-num">MBA</div>
+<div class="hero-stat-label">Marketing — NEU</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="about-grid">
+<div class="fade-up">
+<div class="section-label">Về tôi</div>
+<div class="section-title">Câu chuyện<br>của <em>tôi</em></div>
+<blockquote class="about-quote">"Marketing is no longer about the stuff that you make, but about the stories you tell." — Seth Godin</blockquote>
+<p class="about-text">Tôi là Đào Minh Tâm (Jenny Dao), một marketer với 13 năm gắn bó cùng ngành FMCG, dược phẩm và thực phẩm chức năng. Trong suốt hành trình đó, tôi không chỉ triển khai chiến dịch — tôi xây dựng câu chuyện thương hiệu, dẫn dắt đội nhóm và tạo ra giá trị thực sự cho người tiêu dùng.</p>
+<p class="about-text" style="margin-top:1rem;">Với nền tảng từ Digital Marketing đến Project Management, tôi hiểu rằng một thương hiệu mạnh được tạo nên từ sự nhất quán, sáng tạo và dữ liệu.</p>
+</div>
+<div class="about-stats fade-up">
+<div class="about-stat-card">
+<div class="num">15 tỷ+</div>
+<div class="lbl">Ngân sách marketing/năm quản lý</div>
+</div>
+<div class="about-stat-card">
+<div class="num">1M+</div>
+<div class="lbl">Khách hàng tiếp cận qua campaigns</div>
+</div>
+<div class="about-stat-card">
+<div class="num">1,200</div>
+<div class="lbl">Điểm phân phối mở rộng 2025</div>
+</div>
+<div class="about-stat-card">
+<div class="num">120%</div>
+<div class="lbl">KPI doanh số H1/2025</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="section-label">Học vấn</div>
+<div class="section-title">Nền tảng <em>kiến thức</em></div>
+<div class="edu-grid fade-up">
+<div class="edu-card">
+<div class="edu-year">2025</div>
+<div class="edu-degree">Thạc sĩ Quản trị Kinh doanh<br>Chuyên ngành Marketing — NEU</div>
+<p class="edu-detail">Marketing Strategy · IMC · PR · Brand Strategy</p>
+<span class="edu-gpa">GPA: 8.5/10 — Loại A</span>
+</div>
+<div class="edu-card">
+<div class="edu-year">2013</div>
+<div class="edu-degree">Cử nhân Quản trị Kinh doanh<br>Chuyên ngành Marketing — TMU</div>
+<p class="edu-detail">Marketing Management · Brand Management · Consumer Behavior</p>
+<ul class="cert-list" style="margin-top:1rem;">
+<li>English Vstep B2 — 2025</li>
+<li>SEO Certificate (Vinalink) — 2016</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<div class="section-label">Hành trình</div>
+<div class="section-title">Kinh <em>nghiệm</em></div>
+<div class="timeline fade-up">
+<div class="timeline-item">
+<div class="timeline-period">2023 – 2026</div>
+<div class="timeline-role">Marketing Executive & Project Manager</div>
+<div class="timeline-company">B.Pure Vietnam — Vitatree Australia</div>
+<p class="timeline-desc">Dẫn dắt toàn bộ hoạt động marketing thương hiệu Vitatree tại Việt Nam: lên kế hoạch chiến dịch, quản lý ngân sách 15 tỷ/năm, triển khai đa kênh (digital, PR, trade marketing). Đồng thời kiêm nhiệm Project Manager cho các dự án sự kiện lớn.</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-period">2018 – 2023</div>
+<div class="timeline-role">Admin Marketing</div>
+<div class="timeline-company">Nhất Nhất Pharmaceutical</div>
+<p class="timeline-desc">Quản lý hoạt động marketing tổng thể: content, quảng cáo, sự kiện và hỗ trợ đội kinh doanh. Xây dựng quy trình vận hành nội bộ cho bộ phận marketing.</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-period">2015 – 2018</div>
+<div class="timeline-role">Digital Marketing Assistant</div>
+<div class="timeline-company">Doppelherz Vietnam</div>
+<p class="timeline-desc">Triển khai SEO, Google Ads, nội dung website và mạng xã hội cho thương hiệu TPCN nhập khẩu từ Đức.</p>
+</div>
+<div class="timeline-item" style="padding-bottom:0">
+<div class="timeline-period">2013 – 2015</div>
+<div class="timeline-role">Marketing Staff</div>
+<div class="timeline-company">Nhà thuốc & Cosmetics</div>
+<p class="timeline-desc">Bắt đầu hành trình marketing từ thực chiến: hỗ trợ sự kiện, thiết kế ấn phẩm, chăm sóc khách hàng và quản lý kênh social cơ bản.</p>
+</div>
+</div>
+</section>
+
+<!-- CAMPAIGNS -->
+<section id="campaigns">
+<div class="section-label">Portfolio</div>
+<div class="section-title">Highlight <em>Campaigns</em></div>
+
+<div class="campaign-hero fade-up">
+<div>
+<div class="campaign-tag">Key Campaign 2024–2025</div>
+<h3>New Launching<br>Vitatree CoQ10 150mg</h3>
+<p>Ra mắt sản phẩm CoQ10 cao cấp trong thị trường TPCN cạnh tranh. Nhận thức người tiêu dùng về CoQ10 còn thấp, đòi hỏi chiến lược định vị rõ ràng và tiếp cận đa kênh hiệu quả.</p>
+</div>
+<div class="campaign-metrics">
+<div class="metric">
+<div class="metric-val">1,000,000</div>
+<div class="metric-lbl">Khách hàng tiếp cận</div>
+</div>
+<div class="metric">
+<div class="metric-val">1,200</div>
+<div class="metric-lbl">Stores trong mạng phân phối</div>
+</div>
+<div class="metric">
+<div class="metric-val">120%</div>
+<div class="metric-lbl">KPI doanh số H1/2025</div>
+</div>
+</div>
+</div>
+
+<div class="campaign-cards fade-up">
+<div class="camp-card">
+<div class="camp-card-period">5/2023 – 5/2024</div>
+<div class="camp-card-title">Organ Fat Detox Campaign · Mid-Autumn Campaign · Lunar New Year 2024</div>
+</div>
+<div class="camp-card">
+<div class="camp-card-period">6/2024 – 3/2026</div>
+<div class="camp-card-title">Kids DHA Campaign · Viral Video Tết 2026 · Kids Range 1/6</div>
+</div>
+<div class="camp-card" style="background:var(--navy); color:white;">
+<div class="camp-card-period" style="color:#5DCAA5;">Digital Performance</div>
+<div class="camp-card-title" style="color:white;">+449% Views · +107% Interact · +463% Messages (6 tháng)</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--bg);">
+<div class="section-label">Dự án nổi bật</div>
+<div class="section-title">Notable <em>Projects</em></div>
+<div class="project-grid fade-up">
+<div class="project-card">
+<div class="project-badge">2023–2025 · Event</div>
+<h3>VNExpress Marathon Midnight HN & HCM</h3>
+<p>Project Manager cho gói Silver Sponsor. Lập kế hoạch truyền thông sự kiện, điều phối booth activation, quản lý timeline và tổ chức hoạt động team-building trong suốt 3 mùa giải.</p>
+<div class="project-results">
+<span class="result-chip">20,000 khách/sự kiện</span>
+<span class="result-chip">2,000 tham gia minigame</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-badge">2025 · Triển lãm</div>
+<h3>Autumn Fair — VEC Đông Anh, Hà Nội</h3>
+<p>Lên kế hoạch, dựng booth và tổ chức minigame, check-in, khuyến mãi xuyên suốt 10 ngày hội chợ. Quản lý toàn bộ vận hành thực địa và chuyển đổi khách hàng B2C & wholesale.</p>
+<div class="project-results">
+<span class="result-chip">10,000 visitor/ngày</span>
+<span class="result-chip">90 đơn B2C</span>
+<span class="result-chip">~100 triệu VND doanh thu</span>
+<span class="result-chip">50 wholesale contacts</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-badge">2025 · Campaign</div>
+<h3>Campaign Kids DHA — Toàn diện đa kênh</h3>
+<p>Triển khai TVC trên VTV, phóng sự VTV9, booking 25 KOC 2 phase, 40 dược sĩ OTC review, tổ chức sự kiện trường mầm non và hỗ trợ chuỗi PMC.</p>
+<div class="project-results">
+<span class="result-chip">TVC VTV</span>
+<span class="result-chip">5 bài PR</span>
+<span class="result-chip">25 KOC</span>
+<span class="result-chip">~3x ROI</span>
+</div>
+</div>
+<div class="project-card">
+<div class="project-badge">Digital · Đa kênh</div>
+<h3>Digital Marketing Management</h3>
+<p>Quản lý team digital bao gồm content creator, designer, hotline và agency ads. Budget 150 triệu/tháng trên Facebook, Google/YouTube và TikTok với ROAS tối ưu 2.0.</p>
+<div class="project-results">
+<span class="result-chip">150M VND/tháng</span>
+<span class="result-chip">ROAS 2.0</span>
+<span class="result-chip">3 nền tảng</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--white);">
+<div class="section-label">Năng lực</div>
+<div class="section-title">Personal <em>Skills</em></div>
+<div class="skills-grid fade-up">
+<div class="skill-card">
+<div class="skill-icon">🔍</div>
+<div class="skill-name">Customer Insight</div>
+<p class="skill-desc">Hiểu hành vi người tiêu dùng qua nghiên cứu, dữ liệu và quan sát thực tế để đưa ra quyết định marketing hiệu quả.</p>
+</div>
+<div class="skill-card">
+<div class="skill-icon">📋</div>
+<div class="skill-name">Project Tracking</div>
+<p class="skill-desc">Lập kế hoạch, phân công nhiệm vụ và xây dựng timeline cho từng vị trí để đảm bảo tiến độ và hiệu quả công việc.</p>
+</div>
+<div class="skill-card">
+<div class="skill-icon">💬</div>
+<div class="skill-name">Communication</div>
+<p class="skill-desc">Giao tiếp cởi mở và linh hoạt với thành viên nội bộ, đối tác agency/vendor và khách hàng.</p>
+</div>
+<div class="skill-card">
+<div class="skill-icon">🤝</div>
+<div class="skill-name">Teamwork & Leadership</div>
+<p class="skill-desc">Tham gia tuyển dụng và xây dựng đội ngũ marketing, phối hợp hướng tới mục tiêu chung của doanh nghiệp.</p>
+</div>
+<div class="skill-card">
+<div class="skill-icon">📊</div>
+<div class="skill-name">CRM Platform</div>
+<p class="skill-desc">Kinh nghiệm làm việc với nền tảng CRM, quản lý dữ liệu khách hàng và thiết lập chương trình remarketing.</p>
+</div>
+<div class="skill-card">
+<div class="skill-icon">🤖</div>
+<div class="skill-name">AI Analysis</div>
+<p class="skill-desc">Sử dụng thành thạo các công cụ AI để đánh giá và phân tích dữ liệu, tối ưu hóa hoạt động marketing.</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="section-label">Kết nối</div>
+<div class="section-title">Hãy cùng <em>hợp tác</em></div>
+<p class="contact-sub">Với tôi, marketing không chỉ là công việc — đó là hành trình học hỏi và phát triển không ngừng. Tôi mong được trao đổi về cơ hội hợp tác với bạn.</p>
+<div class="contact-items">
+<div class="contact-item">📞 <strong>081 6466 392</strong></div>
+<div class="contact-item">✉️ <strong>dmt148@gmail.com</strong></div>
+<div class="contact-item">📍 <strong>Linh Đào, Hoàng Mai, Hà Nội</strong></div>
+</div>
+<a href="mailto:dmt148@gmail.com" class="cta-email">Gửi email cho tôi →</a>
+</section>
+
+<script>
+const faders = document.querySelectorAll('.fade-up');
+const obs = new IntersectionObserver((entries) => {
+entries.forEach(e => {
+if (e.isIntersecting) {
+e.target.classList.add('visible');
+obs.unobserve(e.target);
+}
+});
+}, { threshold: 0.12 });
+faders.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
+
